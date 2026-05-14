@@ -1,0 +1,75 @@
+% =====================================================================
+% Figure 1 (paper): Architecture diagram of the m6A prediction framework.
+%
+% This is a blank stub — fill in your TikZ / forest / picture code below.
+% Compile with:  pdflatex figure1_architecture.tex
+% Then convert to PNG with:
+%     pdftoppm -png -r 300 figure1_architecture.pdf figure1_architecture
+% and place the resulting figure1_architecture.png next to this file.
+% =====================================================================
+
+\documentclass[border=8pt,tikz]{standalone}
+
+\usepackage{tikz}
+\usetikzlibrary{
+    arrows.meta,
+    positioning,
+    shapes.geometric,
+    fit,
+    backgrounds,
+    calc
+}
+
+% Colour palette matching paper/figures/* (seaborn-style)
+\definecolor{rinalmoBlue}{HTML}{4C72B0}
+\definecolor{rnafmOrange}{HTML}{DD8452}
+\definecolor{contextGreen}{HTML}{55A868}
+\definecolor{cnnRed}{HTML}{C44E52}
+
+% Convenience block style
+\tikzset{
+    block/.style = {
+        rectangle, rounded corners=3pt, draw=black!70, thick,
+        minimum width=3.4cm, minimum height=0.9cm,
+        align=center, font=\small
+    },
+    arrow/.style = {-Latex, thick}
+}
+
+\begin{document}
+
+\begin{tikzpicture}[node distance=0.9cm and 1.6cm]
+
+    % -----------------------------------------------------------------
+    % TODO: replace this placeholder with the actual architecture
+    %       (Transcript -> Foundation Model + Context -> Concat -> CNN -> head)
+    % -----------------------------------------------------------------
+
+    \node[block, fill=rinalmoBlue!15] (input)
+        {Transcript Sequence \\ \textit{(cDNA, T$\to$U)}};
+
+    \node[block, fill=rnafmOrange!15, below=of input] (foundation)
+        {Foundation Model \\ \textit{RiNALMo / RNA-FM / BiRNA-BERT}};
+
+    \node[block, fill=contextGreen!15, right=of foundation] (context)
+        {Local Context Vector \\ \textit{codon phase + 5-mer + nuc id}};
+
+    \node[block, below=of foundation] (concat)
+        {Concatenation};
+
+    \node[block, fill=cnnRed!15, below=of concat] (cnn)
+        {CNN Backbone \\ \textit{4$\times$ Conv1D, k=7, 64ch}};
+
+    \node[block, below=of cnn] (head)
+        {Linear $\to$ Sigmoid};
+
+    \draw[arrow] (input)      -- (foundation);
+    \draw[arrow] (input)      -| (context);
+    \draw[arrow] (foundation) -- (concat);
+    \draw[arrow] (context)    |- (concat);
+    \draw[arrow] (concat)     -- (cnn);
+    \draw[arrow] (cnn)        -- (head);
+
+\end{tikzpicture}
+
+\end{document}

@@ -1,0 +1,96 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual envs
+.venv/
+venv/
+env/
+.python-version
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+
+# ============================================================
+# Project-specific: large data, intermediate artifacts, weights
+# ============================================================
+
+# Embedding caches (RiNALMo: ~700 GB across IVT/WTAP/STM)
+embeddings_*/
+*_embeddings/
+*.pkl
+*.pkl.chunk*
+
+# Foundation-model weights / checkpoints (distribute via Zenodo / HF Hub)
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.safetensors
+
+# Preprocessed data and labels
+data/
+*.fasta
+*.fa
+*.fa.gz
+*.fasta.gz
+*.gtf
+*.gtf.gz
+*.bedrmod
+*.bed
+labels_m6a.json
+valid_mask.json
+preprocess_summary.json
+transcripts_base.fasta
+
+# Training / evaluation outputs (per-run results live in experiment folders, not in git)
+*_results.json
+*_cross_eval*.csv
+*_cross_eval*.json
+deepsramp_preds_*.csv
+benchmark_results.csv
+
+# Logs (cluster job stdout/stderr, training logs)
+logs/
+*.out
+*.err
+slurm-*.out
+*.log
+
+# Figure render byproducts (commit only the final paper PNGs in paper/figures/)
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+
+# Reference databases / large auxiliary downloads
+ensembl110/
+blast/
+db/
+database/
+
+# Zone for ad-hoc experiments / scratch
+scratch/
+sandbox/
+notebooks/.ipynb_checkpoints/
+
+# But explicitly KEEP these even though the patterns above would skip them:
+!paper/figures/*.png
+!paper/results/aggregated_metrics.json
+!tests/data/tiny.*

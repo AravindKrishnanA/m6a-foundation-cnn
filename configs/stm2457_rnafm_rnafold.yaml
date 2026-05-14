@@ -1,0 +1,39 @@
+experiment:
+  name: stm2457_rnafm_rnafold
+  condition: STM2457
+  seed: 42
+
+data:
+  embedding_chunks: rnafm_embeddings_STM2457/embeddings_*.pkl.chunk*_struct
+  labels_json: data/STM2457/labels_m6a.json
+  valid_mask_json: data/STM2457/valid_mask.json
+  fasta: data/STM2457/transcripts_base.fasta
+
+model:
+  backbone: rnafm
+  embed_dim: 640
+  proj_dim: 128
+  context_dim: 37          # 33 + 4 RNAfold dims (unpaired_prob, hairpin, stem, mfe_norm)
+  context_proj_dim: 32
+  hidden: 64
+  depth: 4
+  kernel_size: 7
+  dropout: 0.3
+  use_rnafold: true
+
+train:
+  epochs: 30
+  batch_size: 32
+  grad_accum: 1
+  lr: 1.0e-3
+  loss: focal
+  focal_alpha: 0.25
+  focal_gamma: 2.0
+  balance_ratio: 10
+
+eval:
+  pr_threshold_metric: f1
+
+output:
+  checkpoint: m6a_predictor_rnafm_cnn_stm2457_rnafold.pth
+  results_json: rnafm_cnn_results_rnafold.json

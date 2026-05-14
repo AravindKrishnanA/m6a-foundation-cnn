@@ -1,0 +1,143 @@
+{
+  "_meta": {
+    "description": "Single source of truth for all metrics reported in the paper. Figures in paper/figures/ load from this file. Numbers are copied from the canonical training-script outputs (RINALMO-CNN/*.json, RNAFM-CNN/*.json, OtherEmbeddings/birnabert_cnn_results.json, deepSRAMP/run/benchmark_results.csv) and from the original hardcoded values in paper/figure*.py at the time of paper drafting.",
+    "conditions": ["IVT", "WTAP", "STM"],
+    "metric_keys": ["AUROC", "AUPRC", "F1", "Precision", "Recall"],
+    "notes": [
+      "Figure 2 = paper/figures/figure2_benchmark.py (was paper/figure1.py)",
+      "Figure 3 = paper/figures/figure3_foundation.py (was paper/figure3.py, IVT-only foundation-model bake-off)",
+      "Figure 4 = paper/figures/figure4_rnafold.py (was paper/figure2.py, RNA-FM ± RNAfold ablation)",
+      "RNA-FM IVT entry in figure3 (foundation-model comparison) differs slightly from the canonical multi-condition baseline; both are recorded below under their own keys"
+    ]
+  },
+
+  "figure2_benchmark": {
+    "description": "SRAMP vs deepSRAMP vs RNA-FM+CNN vs RiNALMo+CNN across three conditions",
+    "conditions": ["IVT", "WTAP", "STM"],
+    "methods": {
+      "SRAMP": {
+        "AUROC":     [0.7475, 0.7475, 0.7571],
+        "AUPRC":     [0.3741, 0.3741, 0.3945],
+        "F1":        [0.4664, 0.4664, 0.4740],
+        "Precision": [0.3222, 0.3222, 0.3290],
+        "Recall":    [0.8438, 0.8438, 0.8476]
+      },
+      "deepSRAMP": {
+        "AUROC":     [0.9855, 0.9019, 0.8949],
+        "AUPRC":     [0.7280, 0.7306, 0.7205],
+        "F1":        [0.6914, 0.6681, 0.6560],
+        "Precision": [0.5793, 0.5846, 0.5833],
+        "Recall":    [0.8571, 0.7794, 0.7492]
+      },
+      "RNA-FM+CNN": {
+        "AUROC":     [0.9814, 0.9891, 0.9542],
+        "AUPRC":     [0.8329, 0.4573, 0.3887],
+        "F1":        [0.8081, 0.4867, 0.4363],
+        "Precision": [0.8783, 0.4217, 0.3965],
+        "Recall":    [0.7483, 0.5754, 0.4850]
+      },
+      "RiNALMo+CNN": {
+        "AUROC":     [0.9903, 0.9974, 0.9864],
+        "AUPRC":     [0.9188, 0.8953, 0.8350],
+        "F1":        [0.8941, 0.8318, 0.7833],
+        "Precision": [0.9252, 0.8783, 0.8215],
+        "Recall":    [0.8650, 0.7900, 0.7485]
+      }
+    }
+  },
+
+  "figure3_foundation_ivt": {
+    "description": "Foundation-model comparison on IVT only (CNN head fixed)",
+    "models": {
+      "BiRNA-BERT+CNN": {
+        "AUROC":     0.8523,
+        "AUPRC":     0.1716,
+        "F1":        0.2843,
+        "Precision": 0.2781,
+        "Recall":    0.2907
+      },
+      "RNA-FM+CNN": {
+        "AUROC":     0.9814,
+        "AUPRC":     0.8329,
+        "F1":        0.8081,
+        "Precision": 0.8783,
+        "Recall":    0.7483
+      },
+      "RiNALMo+CNN": {
+        "AUROC":     0.9903,
+        "AUPRC":     0.9188,
+        "F1":        0.8941,
+        "Precision": 0.9252,
+        "Recall":    0.8650
+      }
+    }
+  },
+
+  "figure4_rnafold_ablation": {
+    "description": "RNA-FM+CNN with vs without ViennaRNA 4-dim structural features (context_dim 33 vs 37)",
+    "conditions": ["IVT", "WTAP", "STM"],
+    "without_rnafold": {
+      "AUROC":     [0.9632, 0.9891, 0.9542],
+      "AUPRC":     [0.6520, 0.4573, 0.3887],
+      "F1":        [0.6487, 0.4867, 0.4363],
+      "Precision": [0.7263, 0.4217, 0.3965],
+      "Recall":    [0.5861, 0.5754, 0.4850]
+    },
+    "with_rnafold": {
+      "AUROC":     [0.9650, 0.9927, 0.9625],
+      "AUPRC":     [0.6701, 0.5083, 0.3855],
+      "F1":        [0.6691, 0.5167, 0.4405],
+      "Precision": [0.7039, 0.4635, 0.3935],
+      "Recall":    [0.6376, 0.5837, 0.5004]
+    }
+  },
+
+  "raw_run_metadata": {
+    "description": "Pointers to the canonical *_results.json files in the original experiment folders, kept for provenance.",
+    "rinalmo_ivt": {
+      "source_file": "RINALMO-CNN/rinalmo_cnn_results.json",
+      "n_eval": 2579309,
+      "optimal_threshold": 0.3437822163105011,
+      "best_val_auprc": 0.9205486999019181,
+      "model_type": "RiNALMo_CNN_Hybrid",
+      "hyperparameters": {
+        "rinalmo_dim": 1280, "rinalmo_proj_dim": 256,
+        "context_dim": 33, "context_proj_dim": 32,
+        "hidden": 64, "depth": 4, "kernel_size": 7, "dropout": 0.3,
+        "batch_size": 8, "grad_accum": 4, "lr": 0.001, "epochs": 30
+      }
+    },
+    "rnafm_ivt_baseline": {
+      "source_file": "RNAFM-CNN/rnafm_cnn_results_baseline.json",
+      "n_eval": 375040,
+      "optimal_threshold": 0.4486381709575653,
+      "use_rnafold": 0,
+      "model_type": "RNAFM_CNN_Hybrid"
+    },
+    "rnafm_ivt_rnafold": {
+      "source_file": "RNAFM-CNN/rnafm_cnn_results_rnafold.json",
+      "n_eval": 1008836,
+      "optimal_threshold": 0.3031284511089325,
+      "use_rnafold": 1,
+      "model_type": "RNAFM_CNN_Hybrid"
+    },
+    "birnabert_ivt": {
+      "source_file": "OtherEmbeddings/birnabert_cnn_results.json",
+      "n_eval": 2563131,
+      "optimal_threshold": 0.22943535447120667,
+      "model_type": "BiRNAbert_CNN_Hybrid",
+      "hyperparameters": {
+        "birnabert_dim": 768, "birnabert_proj_dim": 128,
+        "context_dim": 33, "context_proj_dim": 32,
+        "hidden": 64, "depth": 4, "kernel_size": 7, "dropout": 0.3,
+        "batch_size": 32, "lr": 0.001, "epochs": 30
+      }
+    },
+    "sramp_aggregate": {
+      "source_file": "deepSRAMP/run/benchmark_results.csv",
+      "threshold": 0.5407,
+      "AUROC": 0.7475, "AUPRC": 0.3741,
+      "Precision": 0.3222, "Recall": 0.8438, "F1": 0.4664, "MCC": 0.3193
+    }
+  }
+}

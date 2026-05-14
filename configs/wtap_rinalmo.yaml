@@ -1,0 +1,45 @@
+# Reference config — RiNALMo + CNN trained on the IVT condition.
+# These values match the canonical run in src/m6a/training/train_rinalmo.py
+# (constants at the top of the file). The trainer scripts currently embed
+# these as Python constants; this YAML is provided as the target schema for
+# the planned --config flag (WIP, see README "Roadmap").
+
+experiment:
+  name: wtap_rinalmo
+  condition: WTAP          # IVT | WTAP | STM2457
+  seed: 42
+
+data:
+  embedding_chunks: rinalmo_embeddings_WTAP/embeddings_*.pkl.chunk*
+  labels_json: data/WTAP/labels_m6a.json
+  valid_mask_json: data/WTAP/valid_mask.json
+  fasta: data/WTAP/transcripts_base.fasta
+
+model:
+  backbone: rinalmo       # rinalmo | rnafm | birnabert
+  embed_dim: 1280
+  proj_dim: 256
+  context_dim: 33         # codon phase (3) + nuc id (5) + 5-mer (25)
+  context_proj_dim: 32
+  hidden: 64
+  depth: 4
+  kernel_size: 7
+  dropout: 0.3
+  use_rnafold: false      # if true, context_dim becomes 37 (+4 ViennaRNA dims)
+
+train:
+  epochs: 30
+  batch_size: 8
+  grad_accum: 4           # effective batch = 32
+  lr: 1.0e-3
+  loss: focal
+  focal_alpha: 0.75
+  focal_gamma: 2.0
+  balance_ratio: 10       # neg:pos transcript downsample
+
+eval:
+  pr_threshold_metric: f1   # threshold sweep optimises F1 on val set
+
+output:
+  checkpoint: m6a_predictor_rinalmo_cnn_wtap.pth
+  results_json: rinalmo_cnn_results.json
